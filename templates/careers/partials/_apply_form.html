@@ -1,0 +1,13 @@
+<form hx-post="{% url 'careers:apply' job.slug %}" hx-target="#apply-wrap" hx-swap="innerHTML"
+      hx-encoding="multipart/form-data" class="space-y-4">
+  {% if form.non_field_errors %}<div class="errorlist">{{ form.non_field_errors }}</div>{% endif %}
+  <div>{{ form.name }}{{ form.name.errors }}</div>
+  <div>{{ form.email }}{{ form.email.errors }}</div>
+  <div>{{ form.phone }}{{ form.phone.errors }}</div>
+  <div>{{ form.cover_letter }}{{ form.cover_letter.errors }}</div>
+  <div>
+    <label class="text-sm font-semibold">Resume (PDF/DOC)</label>
+    {{ form.resume }}{{ form.resume.errors }}
+  </div>
+  <button type="submit" class="btn btn-accent w-full justify-center">Submit Application</button>
+</form>

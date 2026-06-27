@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-dark pt-40 pb-16">
+  <div class="container max-w-3xl">
+    <span class="eyebrow reveal">{{ item.get_type_display }}</span>
+    <h1 class="h2 reveal mt-3" style="font-size:clamp(2rem,4vw,3.2rem)">{{ item.title }}</h1>
+    {% if item.source %}<p class="text-muted mt-3 reveal">{{ item.source }} · {{ item.published_at|date:"M d, Y" }}</p>{% endif %}
+  </div>
+</section>
+{% if item.cover_image %}<div class="container" style="margin-top:-40px"><img src="{{ item.cover_image.url }}" alt="{{ item.title }}" class="rounded-2xl w-full reveal"></div>{% endif %}
+<section class="section">
+  <div class="container max-w-3xl text-lg reveal">
+    {{ item.body|safe|linebreaks }}
+    <div class="mt-8 flex gap-4">
+      {% if item.file %}<a class="btn btn-accent" href="{{ item.file.url }}" download>Download</a>{% endif %}
+      {% if item.external_url %}<a class="btn btn-ghost" href="{{ item.external_url }}" target="_blank" rel="noopener">Visit source</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

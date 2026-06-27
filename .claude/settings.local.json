@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m pip --version)",
+      "Bash(python3 -m venv --help)",
+      "Bash(pkill -f \"manage.py runserver\")",
+      "Bash(pkill -9 chrome)",
+      "Bash(pkill -f \"runserver 127.0.0.1:8999\")",
+      "Bash(fuser -k 8999/tcp)",
+      "Bash(curl -s -o /dev/null -w \"server status: %{http_code}\\\\n\" --max-time 2 http://127.0.0.1:8999/)",
+      "WebFetch(domain:rangsproperties.com)",
+      "Bash(curl -s -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120 Safari/537.36\" -L --max-time 25 https://rangsproperties.com/ -o /tmp/claude-1001/-home-ohy-ohy-fold-rangs-clone/f9ffebee-e2aa-4404-8c89-d95c340d4f4c/scratchpad/live.html -w \"HTTP %{http_code}, %{size_download} bytes\\\\n\")",
+      "Bash(google-chrome-stable --headless=new --disable-gpu --hide-scrollbars --window-size=1280,900 --virtual-time-budget=12000 --screenshot=live_home.png \"https://rangsproperties.com/\")",
+      "Bash(python3 -c \"from PIL import Image; print\\('live_home', Image.open\\('live_home.png'\\).size\\)\")",
+      "Bash(python3 -)",
+      "Bash(google-chrome-stable --headless=new --disable-gpu --hide-scrollbars --window-size=1280,820 --virtual-time-budget=7000 --screenshot=my_hero_now.png \"http://127.0.0.1:8999/\")",
+      "Bash(python3 -c \"from PIL import Image; print\\('my_hero_now', Image.open\\('my_hero_now.png'\\).size\\)\")",
+      "Bash(google-chrome-stable --headless=new --disable-gpu --hide-scrollbars --window-size=1280,820 --virtual-time-budget=7000 --screenshot=hero_final.png \"http://127.0.0.1:8999/\")",
+      "Bash(sed -i 's/default:\"Rangs\"/default:\"BCL\"/g; s/default:.Rangs./default:\"BCL\"/g; s/default:.Rangs Properties Ltd./default:\"BCL Properties Ltd\"/g; s/default:.Rangs Properties./default:\"BCL Properties\"/g' templates/base.html templates/partials/_footer.html templates/partials/_header.html templates/pages/home.html)",
+      "Bash(sed -i \"s/default:'Rangs Properties'/default:'BCL Properties'/g; s/default:'Rangs'/default:'BCL'/g\" templates/pages/home.html templates/partials/_footer.html templates/partials/_header.html)",
+      "Bash(gh auth *)",
+      "Bash(git config *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

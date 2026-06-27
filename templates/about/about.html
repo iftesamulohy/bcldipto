@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us — {{ site.company_name }}{% endblock %}
+{% block uses_hero %}true{% endblock %}
+
+{% block content %}
+<!-- Timeline hero -->
+{% if timeline %}
+<section class="page-banner" style="min-height:100vh" x-data="{ i: {{ timeline|length|add:'-1' }} }">
+  {% for ev in timeline %}
+    {% if ev.image %}
+      <img src="{{ ev.image.url }}" alt="{{ ev.title }}" x-show="i === {{ forloop.counter0 }}" x-transition.opacity.duration.700ms {% if not forloop.last %}style="display:none"{% endif %}>
+    {% endif %}
+  {% endfor %}
+
+  <div class="inner container" style="position:relative;z-index:2;width:100%">
+    <div class="max-w-md text-center mx-auto md:mx-0 md:text-left" style="padding-bottom:120px">
+      {% for ev in timeline %}
+        <div x-show="i === {{ forloop.counter0 }}" x-transition {% if not forloop.last %}style="display:none"{% endif %}>
+          <p class="font-display text-sm tracking-widest opacity-80">{{ ev.year }}</p>
+          <h2 class="display mt-1 mb-4" style="font-size:clamp(1.8rem,3.5vw,2.6rem)">{{ ev.title }}</h2>
+          <p class="text-sm opacity-90">{{ ev.body }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- year strip -->
+  <div class="tl-strip" style="position:absolute;left:0;right:0;bottom:0;z-index:3;padding:18px 0">
+    <div class="container flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+      {% for ev in timeline %}
+        <button class="tl-year" :class="{ active: i === {{ forloop.counter0 }} }" @click="i = {{ forloop.counter0 }}">{{ ev.year }}</button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Core beliefs -->
+{% if beliefs %}
+<section class="section section-soft" x-data="{ tab: 0 }">
+  <div class="container">
+    <div class="grid md:grid-cols-[0.85fr_1.4fr] gap-0 items-center">
+      <!-- sketch / image -->
+      <div class="reveal" style="position:relative;z-index:2">
+        {% for b in beliefs %}
+          {% if b.image %}
+            <div x-show="tab === {{ forloop.counter0 }}" x-transition style="background:#fff;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.12){% if not forloop.first %};display:none{% endif %}">
+              <img src="{{ b.image.url }}" alt="{{ b.title }}" style="aspect-ratio:4/5;object-fit:cover;width:100%">
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <!-- charcoal panel -->
+      <div class="beliefs-panel beliefs-overlap reveal">
+        <h2 class="font-serif mb-6" style="font-size:clamp(1.5rem,2.6vw,2rem)">Core Beliefs</h2>
+        <div class="beliefs-tabs">
+          {% for b in beliefs %}
+            <button class="beliefs-tab" :class="{ active: tab === {{ forloop.counter0 }} }" @click="tab = {{ forloop.counter0 }}">{{ b.title }}</button>
+          {% endfor %}
+        </div>
+        {% for b in beliefs %}
+          <div class="beliefs-body" x-show="tab === {{ forloop.counter0 }}" x-transition {% if not forloop.first %}style="display:none"{% endif %}>
+            <p>{{ b.body }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- What Made Us -->
+{% if stats %}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title mb-12 reveal">What Made Us</h2>
+    <div class="grid sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
+      {% for s in stats %}
+        <div class="stat-bar reveal">
+          <div class="num">{{ s.value }}{{ s.suffix }}</div>
+          <div class="lbl">{{ s.label }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Compliments -->
+{% if testimonials %}
+<section class="section section-dark">
+  <div class="container">
+    <h2 class="section-title mb-12 reveal" style="color:#fff">Compliments</h2>
+    <div class="swiper testimonial-swiper max-w-4xl mx-auto">
+      <div class="swiper-wrapper">
+        {% for t in testimonials %}
+          <div class="swiper-slide">
+            <div class="testi-card">
+              {% if t.photo %}<img src="{{ t.photo.url }}" alt="{{ t.name }}">{% else %}<div style="width:96px;height:96px;border-radius:50%;background:#5c4a2c"></div>{% endif %}
+              <div>
+                <p class="font-serif text-lg mb-1">{{ t.name }}</p>
+                {% if t.project_line %}<p class="text-sm opacity-80 mb-3">{{ t.project_line }}</p>{% endif %}
+                <p class="quote">"{{ t.quote }}"</p>
+                {% if t.video_url %}<a href="{{ t.video_url }}" target="_blank" rel="noopener" class="text-sm mt-3 inline-block" style="color:#f0e6d8;text-decoration:underline">Visit link</a>{% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="t-pagination swiper-pagination mt-8" style="position:static"></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

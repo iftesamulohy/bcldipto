@@ -1,0 +1,46 @@
+{% load static %}
+<header class="site-header is-transparent">
+  <div class="container flex items-center justify-between w-full">
+    <a href="{% url 'pages:home' %}" aria-label="{{ site.company_name|default:"BCL" }} home">
+      {% if site.logo %}
+        <img src="{{ site.logo.url }}" alt="{{ site.company_name }}" style="height:42px">
+      {% else %}
+        <span class="inline-block">
+          <span class="logo-mark">{{ site.company_name|default:"BCL" }}</span>
+          <span class="logo-sub">PROPERTIES</span>
+        </span>
+      {% endif %}
+    </a>
+
+    <div class="flex items-center gap-5">
+      {% if site.hotline %}
+        <a href="tel:{{ site.hotline }}" class="hidden sm:flex items-center gap-1.5 font-display text-sm tracking-wide">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          {{ site.hotline }}
+        </a>
+      {% endif %}
+      <button class="menu-btn" @click="menuOpen = true" aria-label="Open menu">
+        <svg width="22" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2h20M2 9h20M2 16h20"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile off-canvas -->
+<div class="mobile-menu" :class="{ open: menuOpen }">
+  <button class="absolute top-6 right-6 text-white" @click="menuOpen = false" aria-label="Close menu">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  {% for item in menus.main %}
+    <a href="{{ item.url }}" @click="menuOpen = false">{{ item.label }}</a>
+  {% empty %}
+    <a href="{% url 'pages:home' %}" @click="menuOpen = false">Home</a>
+    <a href="{% url 'about:about' %}" @click="menuOpen = false">About Us</a>
+    <a href="{% url 'pages:corporate' %}" @click="menuOpen = false">Corporate Info</a>
+    <a href="{% url 'projects:list' %}" @click="menuOpen = false">Projects</a>
+    <a href="{% url 'blog:list' %}" @click="menuOpen = false">Stories</a>
+    <a href="{% url 'press:list' %}" @click="menuOpen = false">Press &amp; Media</a>
+    <a href="{% url 'careers:list' %}" @click="menuOpen = false">Career</a>
+    <a href="{% url 'contact:contact' %}" @click="menuOpen = false">Contact Us</a>
+  {% endfor %}
+</div>

@@ -1,0 +1,14 @@
+{% load static %}
+<div x-show="feedbackOpen" x-transition.opacity class="modal-overlay" style="display:none"
+     @click.self="feedbackOpen = false" @keydown.escape.window="feedbackOpen = false">
+  <div class="modal-card" x-show="feedbackOpen" x-transition>
+    <button class="absolute top-4 right-4 text-muted hover:text-ink" @click="feedbackOpen = false" aria-label="Close">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="eyebrow">We'd love to hear from you</p>
+    <h3 class="h2 mb-4" style="font-size:1.6rem">Share your feedback</h3>
+    <div id="feedback-body">
+      {% include "partials/_feedback_form.html" %}
+    </div>
+  </div>
+</div>

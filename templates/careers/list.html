@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Career — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-dark pt-40 pb-20">
+  <div class="container max-w-3xl">
+    <p class="eyebrow reveal">Join us</p>
+    <h1 class="display reveal">Build your career</h1>
+    <p class="lead mt-5 reveal">Be part of a team shaping the future of the built environment.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container max-w-4xl" x-data="{ open: null }">
+    {% for job in jobs %}
+      <div class="border-b border-[var(--color-line)] reveal">
+        <button class="w-full flex items-center justify-between py-7 text-left"
+                @click="open === {{ job.id }} ? open = null : open = {{ job.id }}">
+          <div>
+            <h3 class="font-display text-2xl">{{ job.title }}</h3>
+            <p class="text-muted text-sm mt-1">{{ job.department }}{% if job.location %} · {{ job.location }}{% endif %} · {{ job.get_employment_type_display }}</p>
+          </div>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" :style="open === {{ job.id }} ? 'transform:rotate(45deg)' : ''" style="transition:.3s"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div x-show="open === {{ job.id }}" x-transition style="display:none">
+          <div class="pb-8 text-muted">
+            <p>{{ job.description|truncatewords:40 }}</p>
+            {% if job.deadline %}<p class="text-sm mt-3">Apply before: <strong>{{ job.deadline|date:"M d, Y" }}</strong></p>{% endif %}
+            <a href="{{ job.get_absolute_url }}" class="btn btn-accent mt-5">View &amp; Apply</a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-muted py-20">No open positions right now. Check back soon.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

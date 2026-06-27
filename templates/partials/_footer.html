@@ -1,0 +1,45 @@
+{% load static %}
+<footer class="site-footer section" style="padding-block:clamp(40px,6vw,72px)">
+  <div class="container">
+    <div class="grid gap-10 md:grid-cols-[300px_1fr]">
+      <!-- left: logo + address -->
+      <div>
+        <a href="{% url 'pages:home' %}" aria-label="{{ site.company_name|default:"BCL" }} home">
+          {% if site.logo_dark %}
+            <img src="{{ site.logo_dark.url }}" alt="{{ site.company_name }}" style="height:42px">
+          {% else %}
+            <span class="inline-block text-white">
+              <span class="logo-mark">{{ site.company_name|default:"BCL" }}</span>
+              <span class="logo-sub">PROPERTIES</span>
+            </span>
+          {% endif %}
+        </a>
+        {% if site.address %}<p class="text-muted mt-6 text-sm leading-relaxed">{{ site.address|linebreaksbr }}</p>{% endif %}
+        {% if site.email %}<p class="mt-4 text-sm"><a href="mailto:{{ site.email }}" class="text-muted">{{ site.email }}</a></p>{% endif %}
+      </div>
+
+      <!-- right: nav row + social -->
+      <div class="md:text-right">
+        <nav class="flex flex-wrap gap-x-5 gap-y-2 md:justify-end font-display text-xs tracking-widest uppercase mb-6">
+          {% for item in menus.footer %}
+            <a href="{{ item.url }}">{{ item.label }}</a>
+          {% empty %}
+            <a href="{% url 'pages:home' %}">Home</a>
+            <a href="{% url 'about:about' %}">About Us</a>
+            <a href="{% url 'pages:corporate' %}">Corporate Info</a>
+            <a href="{% url 'projects:list' %}">Projects</a>
+            <a href="{% url 'blog:list' %}">Stories</a>
+            <a href="{% url 'press:list' %}">Press &amp; Media</a>
+            <a href="{% url 'careers:list' %}">Career</a>
+            <a href="{% url 'contact:contact' %}">Contact Us</a>
+          {% endfor %}
+        </nav>
+        <div class="md:flex md:justify-end">{% include "partials/_social.html" %}</div>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-white/10 text-xs text-muted">
+      &copy; Copyright {% now "Y" %} - {{ site.company_name|default:"BCL Properties Ltd" }}
+    </div>
+  </div>
+</footer>

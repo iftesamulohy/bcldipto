@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ post.meta_title|default:post.title }} — {{ site.company_name }}{% endblock %}
+{% block meta_description %}{{ post.meta_description|default:post.excerpt }}{% endblock %}
+
+{% block content %}
+<section class="section-dark pt-40 pb-16">
+  <div class="container max-w-3xl">
+    {% if post.category %}<span class="eyebrow reveal">{{ post.category.name }}</span>{% endif %}
+    <h1 class="h2 reveal mt-3" style="font-size:clamp(2rem,4vw,3.4rem)">{{ post.title }}</h1>
+    <p class="text-muted mt-4 reveal">{{ post.published_at|date:"F d, Y" }}{% if post.author %} · {{ post.author }}{% endif %}</p>
+  </div>
+</section>
+
+{% if post.cover_image %}
+<div class="container" style="margin-top:-40px"><img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="rounded-2xl w-full reveal" style="max-height:560px;object-fit:cover"></div>
+{% endif %}
+
+<section class="section">
+  <div class="container max-w-3xl text-lg leading-relaxed reveal">{{ post.body|safe|linebreaks }}</div>
+</section>
+
+{% if related %}
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <h2 class="h2 mb-10">More stories</h2>
+    <div class="grid-auto cols-3">
+      {% for post in related %}
+        <a href="{{ post.get_absolute_url }}" class="card reveal block">
+          <div class="card-media">{% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="{{ post.title }}">{% endif %}</div>
+          <div class="p-6"><h3 class="font-display text-lg">{{ post.title }}</h3></div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Stories — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-dark pt-40 pb-20">
+  <div class="container"><p class="eyebrow reveal">Journal</p><h1 class="display reveal">Stories</h1></div>
+</section>
+
+<div class="filter-bar">
+  <div class="container py-5">
+    <form hx-get="{% url 'blog:list' %}" hx-target="#post-grid" hx-swap="innerHTML" hx-push-url="true" hx-trigger="change">
+      <select name="cat" aria-label="Category">
+        <option value="">All Categories</option>
+        {% for c in categories %}<option value="{{ c.slug }}" {% if selected_cat == c.slug %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select>
+    </form>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div id="post-grid">
+      {% include "blog/partials/_post_grid.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

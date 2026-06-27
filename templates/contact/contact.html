@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-dark pt-40 pb-20">
+  <div class="container max-w-3xl"><p class="eyebrow reveal">Get in touch</p><h1 class="display reveal">Contact Us</h1></div>
+</section>
+
+<section class="section">
+  <div class="container grid lg:grid-cols-2 gap-16">
+    <div class="reveal">
+      <h2 class="font-display text-2xl mb-6">Visit our office</h2>
+      {% if site.address %}<p class="text-muted mb-5">{{ site.address|linebreaksbr }}</p>{% endif %}
+      {% if site.hotline %}<p class="mb-2">Hotline: <a class="text-accent font-semibold" href="tel:{{ site.hotline }}">{{ site.hotline }}</a></p>{% endif %}
+      {% if site.email %}<p class="mb-8">Email: <a class="text-accent font-semibold" href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+      {% if site.google_map_embed %}
+        <iframe src="{{ site.google_map_embed }}" width="100%" height="320" style="border:0;border-radius:var(--radius)" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      {% endif %}
+    </div>
+
+    <div class="reveal">
+      <h2 class="font-display text-2xl mb-6">Send a message</h2>
+      <div id="contact-form-wrap">
+        {% include "contact/partials/_contact_form.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

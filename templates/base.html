@@ -1,0 +1,104 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.company_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site.meta_description }}{% endblock %}">
+
+  {% block og %}
+  <meta property="og:title" content="{% block og_title %}{{ site.company_name }}{% endblock %}">
+  <meta property="og:type" content="website">
+  {% if site.og_image %}<meta property="og:image" content="{{ site.og_image.url }}">{% endif %}
+  {% endblock %}
+
+  {% if site.favicon %}<link rel="icon" href="{{ site.favicon.url }}">{% endif %}
+
+  <!-- Fonts (Bangla-safe) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { accent: "#8A6D3B", gold: "#8A6D3B", orange: "#F48220", ink: "#141414", bg: "#0E0E0E", panel: "#2B2D33" },
+        fontFamily: { serif: ['"Playfair Display"', 'serif'] }
+      } }
+    };
+  </script>
+
+  <!-- Swiper / GLightbox CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+
+  <!-- Custom design layer -->
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ ASSET_V }}">
+
+  {% if site.primary_color %}
+  <style>:root { --color-accent: {{ site.primary_color }}; }</style>
+  {% endif %}
+
+  <!-- Safety net: if JS is disabled/fails, never keep content hidden -->
+  <noscript><style>
+    .reveal, .anim-left, .anim-right, .anim-up, .anim-zoom, .phil-h .bl { opacity: 1 !important; transform: none !important; }
+    .wipe::before, .wipe::after { display: none !important; }
+    .preloader { display: none !important; }
+  </style></noscript>
+  {% block extra_head %}{% endblock %}
+</head>
+<body data-hero="{% block uses_hero %}false{% endblock %}"
+      x-data="{ menuOpen: false, feedbackOpen: false }">
+
+  <!-- CSRF token for HTMX requests -->
+  <form id="csrf-holder" hidden>{% csrf_token %}</form>
+
+  <!-- Preloader -->
+  <div class="preloader"><div class="mark">{{ site.company_name|default:"BCL" }}</div></div>
+
+  {% include "partials/_header.html" %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/_footer.html" %}
+  {% include "partials/_feedback_modal.html" %}
+
+  <!-- Floating actions -->
+  <div class="fab-stack">
+    {% if site.hotline %}
+    <a class="fab" href="tel:{{ site.hotline }}" aria-label="Call hotline" title="Hotline {{ site.hotline }}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1z"/></svg>
+    </a>
+    {% endif %}
+    <button class="fab" @click="feedbackOpen = true" aria-label="Send feedback" title="Feedback">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 4V5a1 1 0 0 1 1-1z"/></svg>
+    </button>
+    <button class="fab back-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Libs -->
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="{% static 'js/app.js' %}?v={{ ASSET_V }}"></script>
+
+  <!-- CSRF for HTMX requests -->
+  <script>
+    document.body.addEventListener("htmx:configRequest", (e) => {
+      e.detail.headers["X-CSRFToken"] =
+        document.querySelector('input[name="csrfmiddlewaretoken"]')?.value || "";
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

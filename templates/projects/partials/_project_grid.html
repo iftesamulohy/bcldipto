@@ -1,0 +1,6 @@
+{% include "projects/partials/_project_items.html" %}
+
+{# Out-of-band: refresh the Load More button (advance page / remove it) #}
+<div id="load-more-wrap" hx-swap-oob="true" class="text-center mt-12">
+  {% include "projects/partials/_load_more.html" %}
+</div>

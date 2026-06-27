@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Corporate Information — {{ site.company_name }}{% endblock %}
+{% block uses_hero %}true{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<section class="page-banner">
+  {% if info.banner %}<img src="{{ info.banner.url }}" alt="Corporate Information">{% endif %}
+  <div class="inner"><h1>Corporate Information</h1></div>
+</section>
+
+<!-- Philosophy: Mission / Vision -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title mb-14 reveal">Philosophy</h2>
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
+      <div class="reveal">
+        <h3 class="subhead">Corporate Mission</h3>
+        <p class="text-muted">{{ info.mission|linebreaks }}</p>
+      </div>
+      <div class="reveal">
+        <h3 class="subhead">Corporate Vision</h3>
+        <p class="text-muted">{{ info.vision|linebreaks }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values + Info -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-20">
+      <!-- Values -->
+      <div class="reveal">
+        <h3 class="subhead">Values</h3>
+        <div class="grid grid-cols-3 gap-3">
+          {% for v in values %}
+            <div class="value-tile">
+              {% if v.image %}<img src="{{ v.image.url }}" alt="{{ v.title }}">{% endif %}
+              <span class="vlabel">{{ v.title }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <!-- Info table -->
+      <div class="reveal">
+        <h3 class="subhead">Info</h3>
+        <div>
+          {% for f in facts %}
+            <div class="info-row"><span class="k">{{ f.label }}</span><span class="v">{{ f.value }}</span></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership -->
+{% if leaders %}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title mb-14 reveal">Leadership</h2>
+    <div class="grid-auto cols-4">
+      {% for l in leaders %}
+        <div class="leader-card reveal">
+          {% if l.photo %}<img src="{{ l.photo.url }}" alt="{{ l.name }}">{% else %}<div style="aspect-ratio:3/4;background:#cfcfcf"></div>{% endif %}
+          <div class="meta">
+            <div class="name">{{ l.name }}</div>
+            <div class="role">{{ l.role }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

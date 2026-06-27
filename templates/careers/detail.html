@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} — Career — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-dark pt-40 pb-16">
+  <div class="container max-w-3xl">
+    <a href="{% url 'careers:list' %}" class="text-muted text-sm reveal">← All openings</a>
+    <h1 class="h2 reveal mt-4" style="font-size:clamp(2rem,4vw,3.2rem)">{{ job.title }}</h1>
+    <p class="text-muted mt-3 reveal">{{ job.department }}{% if job.location %} · {{ job.location }}{% endif %} · {{ job.get_employment_type_display }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid lg:grid-cols-[1.4fr_1fr] gap-16">
+    <div class="reveal">
+      <h2 class="font-display text-2xl mb-4">Role overview</h2>
+      <div class="text-muted text-lg mb-10">{{ job.description|safe|linebreaks }}</div>
+      {% if job.requirements %}
+        <h2 class="font-display text-2xl mb-4">Requirements</h2>
+        <div class="text-muted text-lg">{{ job.requirements|safe|linebreaks }}</div>
+      {% endif %}
+      {% if job.deadline %}<p class="mt-8 text-sm">Application deadline: <strong>{{ job.deadline|date:"F d, Y" }}</strong></p>{% endif %}
+    </div>
+
+    <div>
+      <div class="p-8 rounded-2xl border border-[var(--color-line)] sticky" style="top:120px">
+        <h3 class="font-display text-xl mb-6">Apply now</h3>
+        <div id="apply-wrap">
+          {% include "careers/partials/_apply_form.html" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

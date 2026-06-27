@@ -1,0 +1,9 @@
+{% if page_obj.has_next %}
+<button class="btn btn-ghost"
+        hx-get="{% url 'projects:list' %}?page={{ page_obj.next_page_number }}{% if querystring %}&{{ querystring }}{% endif %}"
+        hx-target="#project-grid"
+        hx-swap="beforeend"
+        hx-push-url="true">
+  › Next
+</button>
+{% endif %}

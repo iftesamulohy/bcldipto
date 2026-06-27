@@ -1,0 +1,22 @@
+{% if page_obj %}
+<div class="grid-auto cols-3">
+  {% for post in page_obj %}
+    <a href="{{ post.get_absolute_url }}" class="card reveal block">
+      <div class="card-media">{% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy">{% endif %}</div>
+      <div class="p-6">
+        {% if post.category %}<span class="eyebrow">{{ post.category.name }}</span>{% endif %}
+        <h3 class="font-display text-xl mt-2 mb-2">{{ post.title }}</h3>
+        <p class="text-muted text-sm line-clamp-3">{{ post.excerpt }}</p>
+        <p class="text-xs text-muted mt-4">{{ post.published_at|date:"M d, Y" }}{% if post.author %} · {{ post.author }}{% endif %}</p>
+      </div>
+    </a>
+  {% endfor %}
+</div>
+{% if page_obj.has_next %}
+<div class="text-center mt-12">
+  <a class="btn btn-ghost" hx-get="{% url 'blog:list' %}?page={{ page_obj.next_page_number }}{% if selected_cat %}&cat={{ selected_cat }}{% endif %}" hx-target="#post-grid" hx-swap="innerHTML" hx-push-url="true">Load More</a>
+</div>
+{% endif %}
+{% else %}
+<p class="text-center text-muted py-20">No stories published yet.</p>
+{% endif %}

@@ -1,0 +1,23 @@
+{% if items %}
+<div class="grid-auto cols-3">
+  {% for item in items %}
+    <article class="card reveal">
+      <a href="{{ item.get_absolute_url }}" class="block">
+        <div class="card-media">{% if item.cover_image %}<img src="{{ item.cover_image.url }}" alt="{{ item.title }}" loading="lazy">{% endif %}</div>
+      </a>
+      <div class="p-6">
+        <span class="eyebrow">{{ item.get_type_display }}</span>
+        <h3 class="font-display text-lg mt-2 mb-2">{{ item.title }}</h3>
+        {% if item.source %}<p class="text-muted text-sm">{{ item.source }}</p>{% endif %}
+        <div class="mt-4 flex gap-4 text-sm">
+          <a href="{{ item.get_absolute_url }}" class="text-accent font-semibold">Read</a>
+          {% if item.file %}<a href="{{ item.file.url }}" class="text-accent font-semibold" download>Download</a>{% endif %}
+          {% if item.external_url %}<a href="{{ item.external_url }}" target="_blank" rel="noopener" class="text-accent font-semibold">Visit →</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-center text-muted py-20">No items here yet.</p>
+{% endif %}

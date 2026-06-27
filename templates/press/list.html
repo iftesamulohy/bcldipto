@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Press & Media — {{ site.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section-dark pt-40 pb-20">
+  <div class="container"><p class="eyebrow reveal">Newsroom</p><h1 class="display reveal">Press &amp; Media</h1></div>
+</section>
+
+<div class="filter-bar">
+  <div class="container py-5 flex gap-3">
+    <button class="btn {% if not selected_type %}btn-accent{% else %}btn-ghost{% endif %}"
+            hx-get="{% url 'press:list' %}" hx-target="#press-grid" hx-push-url="true">All</button>
+    {% for value, label in type_choices %}
+      <button class="btn {% if selected_type == value %}btn-accent{% else %}btn-ghost{% endif %}"
+              hx-get="{% url 'press:list' %}?type={{ value }}" hx-target="#press-grid" hx-push-url="true">{{ label }}</button>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div id="press-grid">{% include "press/partials/_press_grid.html" %}</div>
+  </div>
+</section>
+{% endblock %}

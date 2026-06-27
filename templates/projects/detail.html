@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ project.meta_title|default:project.title }} — {{ site.company_name }}{% endblock %}
+{% block meta_description %}{{ project.meta_description|default:project.short_tagline }}{% endblock %}
+{% block uses_hero %}true{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero" style="height:88vh">
+  <div class="hero-slide" style="height:100%">
+    {% if project.hero_video %}
+      <video src="{{ project.hero_video.url }}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>
+    {% elif project.cover_image %}
+      <img src="{{ project.cover_image.url }}" alt="{{ project.title }}">
+    {% endif %}
+  </div>
+  <div class="hero-content container">
+    <p class="eyebrow" style="color:#fff;opacity:.85">{{ project.category.name }} · {{ project.get_project_type_display }}</p>
+    <h1 class="display text-white">{{ project.title }}</h1>
+    <p class="lead text-white/85 max-w-xl">{{ project.location.name }}{% if project.year %} · {{ project.year }}{% endif %}</p>
+  </div>
+</section>
+
+<!-- Sticky in-page nav -->
+<div class="filter-bar">
+  <div class="container py-4 flex gap-6 text-sm font-semibold overflow-x-auto">
+    <a href="#specification" class="nav-link">Specification</a>
+    <a href="#showcase" class="nav-link">Showcase</a>
+    <a href="#amenities" class="nav-link">Amenities</a>
+    <a href="#enquiry" class="nav-link">Enquire</a>
+  </div>
+</div>
+
+<!-- Design philosophy -->
+{% if project.design_philosophy %}
+<section class="section">
+  <div class="container max-w-3xl text-center">
+    <p class="eyebrow reveal">Design Philosophy</p>
+    <p class="h2 reveal" style="font-size:clamp(1.4rem,2.4vw,2.2rem);line-height:1.4">{{ project.design_philosophy }}</p>
+  </div>
+</section>
+{% endif %}
+
+<!-- Specification -->
+{% if specs %}
+<section id="specification" class="section" style="padding-top:0">
+  <div class="container">
+    <h2 class="h2 mb-10 reveal">Specification</h2>
+    <div class="grid gap-x-16 md:grid-cols-2">
+      {% for spec in specs %}
+        <div class="spec-row reveal">
+          <span class="label">{{ spec.label }}</span>
+          <span class="value">{{ spec.value }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Showcase -->
+{% if gallery %}
+<section id="showcase" class="section section-dark">
+  <div class="container">
+    <h2 class="h2 mb-10 reveal">Showcase</h2>
+    <div class="grid-auto cols-3">
+      {% for img in gallery %}
+        {% if img.image %}
+        <a href="{{ img.image.url }}" class="glightbox card reveal" data-gallery="showcase" data-title="{{ img.caption }}">
+          <div class="card-media" style="aspect-ratio:4/3"><img src="{{ img.image.url }}" alt="{{ img.caption|default:project.title }}" loading="lazy"></div>
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Amenities -->
+{% if amenities %}
+<section id="amenities" class="section">
+  <div class="container">
+    <h2 class="h2 mb-10 reveal">Amenities</h2>
+    <div class="grid-auto cols-4">
+      {% for pa in amenities %}
+        <div class="text-center p-6 rounded-2xl border border-[var(--color-line)] reveal">
+          {% if pa.amenity.icon %}<img src="{{ pa.amenity.icon.url }}" alt="" class="w-12 h-12 mx-auto mb-3 object-contain">{% endif %}
+          <p class="font-semibold">{{ pa.amenity.name }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Enquiry -->
+<section id="enquiry" class="section section-dark">
+  <div class="container max-w-2xl">
+    <p class="eyebrow reveal">Interested?</p>
+    <h2 class="h2 mb-8 reveal">Enquire about {{ project.title }}</h2>
+    <div id="enquiry-wrap">
+      {% include "projects/partials/_enquiry_form.html" %}
+    </div>
+  </div>
+</section>
+
+<!-- Related -->
+{% if related %}
+<section class="section">
+  <div class="container">
+    <h2 class="h2 mb-10 reveal">More in {{ project.category.name }}</h2>
+    <div class="grid-auto cols-3">
+      {% for project in related %}{% include "partials/_project_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

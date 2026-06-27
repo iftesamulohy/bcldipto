@@ -1,0 +1,12 @@
+{% comment %}
+Self-contained feedback form (rendered statically in the modal and re-rendered
+on validation error). Field names match apps.contact.forms.FeedbackForm.
+{% endcomment %}
+<form hx-post="{% url 'contact:feedback' %}" hx-target="#feedback-body" hx-swap="innerHTML" class="space-y-4">
+  {% if form.errors %}<ul class="errorlist">{% for field in form %}{% for e in field.errors %}<li>{{ field.label }}: {{ e }}</li>{% endfor %}{% endfor %}</ul>{% endif %}
+  <input class="field" type="text" name="name" placeholder="Name (optional)" value="{{ form.name.value|default:'' }}">
+  <input class="field" type="email" name="email" placeholder="Email (optional)" value="{{ form.email.value|default:'' }}">
+  <textarea class="field" name="message" rows="4" placeholder="Share your thoughts…" required>{{ form.message.value|default:'' }}</textarea>
+  <input type="hidden" name="page_url" :value="window.location.pathname">
+  <button type="submit" class="btn btn-accent w-full justify-center">Send feedback</button>
+</form>

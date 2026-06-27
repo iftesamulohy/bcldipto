@@ -1,0 +1,10 @@
+<form hx-post="{% url 'projects:enquiry' project.slug %}" hx-target="#enquiry-wrap" hx-swap="innerHTML" class="grid gap-4 sm:grid-cols-2">
+  {% if form.non_field_errors %}<div class="sm:col-span-2 errorlist">{{ form.non_field_errors }}</div>{% endif %}
+  <div>{{ form.name }}{{ form.name.errors }}</div>
+  <div>{{ form.phone }}{{ form.phone.errors }}</div>
+  <div class="sm:col-span-2">{{ form.email }}{{ form.email.errors }}</div>
+  <div class="sm:col-span-2">{{ form.message }}{{ form.message.errors }}</div>
+  <div class="sm:col-span-2">
+    <button type="submit" class="btn btn-accent">Submit Enquiry</button>
+  </div>
+</form>

@@ -1,0 +1,13 @@
+/* Tailwind CLI entrypoint.
+   The project currently runs Tailwind via the Play CDN (see base.html) for
+   zero-build dev. To switch to a compiled build:
+
+     npx tailwindcss -i static/src/input.css -o static/css/tailwind.css --watch
+
+   …then add <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+   to base.html before app.css and remove the CDN <script>.
+   The design tokens / custom layer live in static/css/app.css. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

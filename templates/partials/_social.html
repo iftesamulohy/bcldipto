@@ -1,0 +1,10 @@
+{% if social_links %}
+<div class="flex gap-3 mt-6">
+  {% for link in social_links %}
+    <a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.get_platform_display }}"
+       class="w-10 h-10 rounded-full border border-white/20 grid place-items-center hover:border-accent transition">
+      <span class="text-xs uppercase">{{ link.platform|slice:":2" }}</span>
+    </a>
+  {% endfor %}
+</div>
+{% endif %}

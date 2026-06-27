@@ -1,0 +1,14 @@
+<a href="{{ project.get_absolute_url }}" class="project-card card reveal">
+  <div class="card-media">
+    {% if project.card_or_cover %}
+      <img src="{{ project.card_or_cover.url }}" alt="{{ project.title }}" loading="lazy">
+    {% endif %}
+  </div>
+  <div class="overlay">
+    <div class="meta">
+      <span class="eyebrow" style="color:#fff;opacity:.8">{{ project.category.name }}</span>
+      <h3 class="font-display text-2xl mt-1">{{ project.title }}</h3>
+      <p class="text-sm opacity-85 mt-1">{{ project.location.name }}{% if project.short_tagline %} · {{ project.short_tagline }}{% endif %}</p>
+    </div>
+  </div>
+</a>

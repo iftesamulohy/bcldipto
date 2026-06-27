@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ site.company_name }} — Building Landmarks{% endblock %}
+{% block uses_hero %}true{% endblock %}
+
+{% block content %}
+<!-- 1. Hero slider -->
+<section class="hero">
+  <div class="swiper hero-swiper" style="height:100%">
+    <div class="swiper-wrapper">
+      {% for slide in slides %}
+        <div class="swiper-slide">
+          <div class="hero-slide">
+            <picture>
+              {% if slide.image_mobile %}<source media="(max-width:640px)" srcset="{{ slide.image_mobile.url }}">{% endif %}
+              {% if slide.image %}<img src="{{ slide.image.url }}" alt="{{ slide.heading|default:'BCL Properties' }}">{% endif %}
+            </picture>
+          </div>
+        </div>
+      {% empty %}
+        <div class="swiper-slide"><div class="hero-slide" style="background:var(--color-panel)"></div></div>
+      {% endfor %}
+    </div>
+    <div class="hero-pagination swiper-pagination" style="bottom:auto;top:50%;left:auto;right:26px;width:auto;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+
+  <!-- Centered wordmark + status tabs -->
+  <div class="hero-center">
+    <div class="hero-wordmark">{{ site.company_name|default:"BCL" }}</div>
+    <div class="hero-sub">Properties</div>
+    <nav class="hero-tabs">
+      {% for cat in categories %}
+        <a href="{% url 'projects:list' %}?category={{ cat.slug }}">{{ cat.name|upper }}</a>
+        {% if not forloop.last %}<span class="sep">|</span>{% endif %}
+      {% empty %}
+        <a href="{% url 'projects:list' %}?category=completed">COMPLETED</a><span class="sep">|</span>
+        <a href="{% url 'projects:list' %}?category=ongoing">ONGOING</a><span class="sep">|</span>
+        <a href="{% url 'projects:list' %}?category=upcoming">UPCOMING</a><span class="sep">|</span>
+        <a href="{% url 'projects:list' %}?category=flagship">FLAGSHIP</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <a href="#philosophy" class="scroll-cue" aria-label="Scroll down">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- 2. BCL philosophy (B-C-L editorial zigzag) -->
+{% if philosophy %}
+<section id="philosophy">
+  {% for block in philosophy %}
+    {% cycle 'norm' 'rev' as row silent %}
+    <div id="{{ block.anchor }}" class="phil-block {% if row == 'rev' %}rev{% endif %}">
+      <div class="pb-letter"><span class="wood-letter anim-zoom">{{ block.letter }}</span></div>
+      <div class="pb-img-a wipe {% if row == 'rev' %}wipe-rl{% else %}wipe-lr{% endif %}">
+        {% if block.image %}<img src="{{ block.image.url }}" alt="{{ block.title }}">{% endif %}
+      </div>
+      <div class="pb-img-b wipe {% if row == 'rev' %}wipe-rl{% else %}wipe-lr{% endif %}">
+        {% if block.image2 %}<img src="{{ block.image2.url }}" alt="{{ block.title }}">{% elif block.image %}<img src="{{ block.image.url }}" alt="{{ block.title }}">{% endif %}
+      </div>
+      <div class="pb-panel">
+        <h2 class="phil-h">{% for ch in block.title %}<span class="bl"{% if ch == ' ' %} data-space{% endif %} style="transition-delay:{{ forloop.counter0|add:1 }}00ms">{{ ch }}</span>{% endfor %}</h2>
+        <p class="anim-up" style="transition-delay:120ms">{{ block.body }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- 3. Featured projects -->
+{% if featured %}
+<section class="section section-soft">
+  <div class="container">
+    <h2 class="section-title mb-12 reveal">Featured Projects</h2>
+    <div class="grid-auto cols-3">
+      {% for project in featured %}{% include "partials/_project_card.html" %}{% endfor %}
+    </div>
+    <div class="text-center mt-12">
+      <a href="{% url 'projects:list' %}" class="btn btn-ghost">View all projects</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

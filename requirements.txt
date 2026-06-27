@@ -1,0 +1,17 @@
+Django>=5.0,<5.2
+psycopg[binary]
+dj-database-url
+django-htmx
+django-solo
+django-admin-sortable2
+django-imagekit
+Pillow
+python-dotenv
+whitenoise
+gunicorn
+requests
+# optional phase 2
+celery
+redis
+# dev
+django-debug-toolbar

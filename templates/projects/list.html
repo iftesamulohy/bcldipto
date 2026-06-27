@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Projects — {{ site.company_name }}{% endblock %}
+{% block uses_hero %}true{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<section class="page-banner">
+  <img src="/media/hero/hero-3.jpg" alt="Projects">
+  <div class="inner"><h1>Projects</h1></div>
+</section>
+
+<!-- Search Project -->
+<section class="section" style="padding-bottom:0">
+  <div class="container search-panel" style="max-width:980px">
+    <h2 class="section-title">Search Project</h2>
+    <form hx-get="{% url 'projects:list' %}"
+          hx-target="#project-grid"
+          hx-swap="innerHTML"
+          hx-push-url="true"
+          hx-trigger="change"
+          class="fields">
+      <div>
+        <label>Status</label>
+        <select name="category" aria-label="Status">
+          <option value="">Select Category</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if selected.category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Type</label>
+        <select name="type" aria-label="Type">
+          <option value="">Select Type</option>
+          {% for value, label in type_choices %}
+            <option value="{{ value }}" {% if selected.type == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Location</label>
+        <select name="location" aria-label="Location">
+          <option value="">Select Location</option>
+          {% for loc in locations %}
+            <option value="{{ loc.slug }}" {% if selected.location == loc.slug %}selected{% endif %}>{{ loc.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Grid -->
+<section class="section">
+  <div class="container">
+    <div id="project-grid" class="grid-auto cols-4">
+      {% include "projects/partials/_project_items.html" %}
+    </div>
+
+    {% if not page_obj %}
+      <p class="text-center text-muted py-20">No projects match these filters yet.</p>
+    {% endif %}
+
+    <div id="load-more-wrap" class="text-center mt-12">
+      {% include "projects/partials/_load_more.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}
